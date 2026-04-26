@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamCanvas - 基础配置示例</title>
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; }
+    body { font-family: -apple-system, BlinkMacSystemFont, sans-serif; background: #000; }
+  </style>
+
+  <style>
+    :root {
+      --container-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    }
+
+    #live-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      background: var(--container-bg);
+    }
+
+    #screen-capture {
+      width: 100%;
+      height: 100%;
+    }
+
+    #danmaku-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    sc-danmaku {
+      --dm-text-color: #ffffff;
+      --dm-text-size: 20px;
+      --dm-username-color: #ffd700;
+      --dm-duration: 10s;
+    }
+
+    #chat-layer {
+      position: absolute;
+      left: 30px;
+      bottom: 30px;
+      width: 450px;
+      max-height: 250px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    sc-chat-message {
+      --cm-bg: rgba(0, 0, 0, 0.5);
+      --cm-text-color: #ffffff;
+      --cm-username-color: #60a5fa;
+      --cm-border-radius: 12px;
+    }
+
+    #streamer-info {
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    sc-avatar-frame {
+      --af-size: 72px;
+    }
+
+    .info-text {
+      color: #fff;
+    }
+
+    .info-text .name {
+      font-size: 22px;
+      font-weight: 700;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+
+    .info-text .title {
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+      margin-top: 4px;
+    }
+
+    #stats-info {
+      position: absolute;
+      top: 30px;
+      right: 30px;
+      z-index: 30;
+      text-align: right;
+    }
+
+    .stats-item {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .live-badge {
+      background: #ef4444;
+      color: #fff;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .stats-text {
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    #gift-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    sc-gift {
+      --gift-icon-size: 64px;
+      --gift-duration: 2.5s;
+    }
+  </style>
+</head>
+<body>
+  <div id="live-container">
+    <sc-screen-capture id="screen-capture" audio="true" video="screen" show-controls="false">
+    </sc-screen-capture>
+
+    <sc-danmaku-container id="danmaku-layer" density="12" enabled="true">
+    </sc-danmaku-container>
+
+    <sc-chat-container id="chat-layer" title="" show-input="false" max-messages="80">
+    </sc-chat-container>
+
+    <div id="streamer-info">
+      <sc-avatar-frame 
+        id="streamer-avatar" 
+        src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20anime%20girl%20streamer%20purple%20hair%20avatar&image_size=square" 
+        frame="rainbow" 
+        level="42"
+      ></sc-avatar-frame>
+      <div class="info-text">
+        <div class="name">电竞少女</div>
+        <div class="title">🎮 新游戏开荒中 · 求关注</div>
+      </div>
+    </div>
+
+    <div id="stats-info">
+      <div class="stats-item">
+        <span class="live-badge">LIVE</span>
+        <span class="stats-text" id="viewer-count">👁️ 2,567</span>
+      </div>
+      <div class="stats-item">
+        <span class="stats-text" id="like-count" style="font-size: 16px; color: rgba(255,255,255,0.7);">
+          ❤️ 12,345 点赞
+        </span>
+      </div>
+    </div>
+
+    <sc-gift-manager id="gift-layer"></sc-gift-manager>
+  </div>
+
+  <script type="module">
+    import { default as StreamCanvas } from '/src/main.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      StreamCanvas.init({
+        streamer: {
+          name: '电竞少女',
+          title: '🎮 新游戏开荒中 · 求关注',
+          frame: 'rainbow',
+          level: 42
+        }
+      });
+
+      StreamCanvas.stats.setViewers(2567);
+      StreamCanvas.stats.setLikes(12345);
+
+      StreamCanvas.chat.addSystemMessage('欢迎来到直播间！文明发言，理性讨论。');
+
+      console.log('StreamCanvas API available:', StreamCanvas);
+      console.log('Use StreamCanvas.danmaku.add() to send danmaku');
+      console.log('Use StreamCanvas.gift.send() to send gifts');
+    });
+
+    window.StreamCanvas = StreamCanvas;
+  </script>
+</body>
+</html>

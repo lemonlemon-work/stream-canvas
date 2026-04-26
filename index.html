@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamCanvas - 直播间UI</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #000;
+      color: #fff;
+    }
+
+    #live-container {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      background: var(--container-bg, linear-gradient(135deg, #1a1a2e 0%, #16213e 100%));
+    }
+
+    #live-video {
+      width: 100%;
+      height: 100%;
+      object-fit: var(--video-fit, contain);
+    }
+
+    #danmaku-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    #chat-layer {
+      position: absolute;
+      left: 20px;
+      bottom: 20px;
+      width: 400px;
+      max-height: 200px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    #streamer-info {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #stats-info {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      z-index: 30;
+      text-align: right;
+    }
+
+    #gift-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      pointer-events: none;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+  <div id="live-container">
+    <sc-screen-capture id="screen-capture" audio="true" video="screen" show-controls="false" style="width: 100%; height: 100%;">
+    </sc-screen-capture>
+
+    <sc-danmaku-container id="danmaku-layer" density="10" enabled="true">
+    </sc-danmaku-container>
+
+    <sc-chat-container id="chat-layer" title="" show-input="false" max-messages="50">
+    </sc-chat-container>
+
+    <div id="streamer-info">
+      <sc-avatar-frame id="streamer-avatar" src="" frame="golden" level="28" size="60px"></sc-avatar-frame>
+      <div class="info-text">
+        <div id="streamer-name" style="font-size: 18px; font-weight: 700; text-shadow: 0 2px 4px rgba(0,0,0,0.5);">主播名称</div>
+        <div id="streamer-title" style="font-size: 13px; color: rgba(255,255,255,0.7); text-shadow: 0 1px 2px rgba(0,0,0,0.5);">房间标题</div>
+      </div>
+    </div>
+
+    <div id="stats-info">
+      <div id="viewer-count" style="font-size: 16px; font-weight: 600;">
+        <span style="color: #f43f5e;">● LIVE</span>
+        <span style="margin-left: 12px;">👁️ 0 观众</span>
+      </div>
+      <div id="like-count" style="font-size: 14px; color: rgba(255,255,255,0.6); margin-top: 4px;">
+        ❤️ 0 点赞
+      </div>
+    </div>
+
+    <sc-gift-manager id="gift-layer">
+    </sc-gift-manager>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
