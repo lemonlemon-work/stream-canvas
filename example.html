@@ -27,196 +27,171 @@
       width: 100%;
       height: 100%;
       display: grid;
-      grid-template-columns: 320px 1fr;
-      grid-template-rows: 80px 1fr;
-      gap: 16px;
+      grid-template-columns: 340px 1fr;
+      grid-template-rows: 70px 50px 1fr;
+      gap: 14px;
       padding: 16px;
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #0ea5e9 100%);
     }
 
     .left-panel {
       grid-column: 1;
-      grid-row: 1 / 3;
+      grid-row: 1 / 4;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .camera-area {
-      height: 240px;
-      border-radius: 12px;
+      height: 260px;
+      border-radius: 16px;
       overflow: hidden;
       position: relative;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
     }
 
     .chat-area {
       flex: 1;
-      border-radius: 12px;
+      border-radius: 16px;
       overflow: hidden;
-    }
-
-    .right-top-panel {
-      grid-column: 2;
-      grid-row: 1;
-      display: flex;
-      gap: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
     }
 
     .title-area {
-      flex: 1;
-      border-radius: 12px;
+      grid-column: 2;
+      grid-row: 1;
+      border-radius: 16px;
       overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
     }
 
     .marquee-area {
-      flex: 2;
-      border-radius: 12px;
+      grid-column: 2;
+      grid-row: 2;
+      border-radius: 16px;
       overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
     }
 
     .main-screen-area {
       grid-column: 2;
-      grid-row: 2;
-      border-radius: 12px;
+      grid-row: 3;
+      border-radius: 16px;
       overflow: hidden;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
     }
 
     sc-capture {
-      --sc-bg: linear-gradient(135deg, #1e3a5f, #2d4a6f);
-      --sc-radius: 12px;
+      --sc-bg: linear-gradient(135deg, #0c4a6e, #0369a1, #0ea5e9);
+      --sc-radius: 16px;
       --sc-fit: cover;
-      --sc-placeholder-color: rgba(255,255,255,0.6);
-      --sc-border: 2px solid rgba(255,255,255,0.1);
+      --sc-placeholder-color: rgba(255,255,255,0.8);
+      --sc-border: 2px solid rgba(255,255,255,0.15);
+      --sc-btn-bg: linear-gradient(135deg, #0ea5e9, #0284c7);
+      --sc-btn-hover-bg: linear-gradient(135deg, #38bdf8, #0ea5e9);
+      --sc-btn-color: #ffffff;
     }
 
     .camera-area sc-capture {
-      --sc-bg: linear-gradient(135deg, #2d1b3d, #3d2b4d);
-      --sc-icon-size: 40px;
+      --sc-bg: linear-gradient(135deg, #db2777, #ec4899, #f472b6);
+      --sc-icon-size: 44px;
+      --sc-btn-bg: linear-gradient(135deg, #ec4899, #db2777);
+      --sc-btn-hover-bg: linear-gradient(135deg, #f472b6, #ec4899);
     }
 
     .main-screen-area sc-capture {
-      --sc-bg: linear-gradient(135deg, #0f172a, #1e293b);
-      --sc-icon-size: 64px;
-      --sc-placeholder-size: 16px;
+      --sc-bg: linear-gradient(135deg, #0c4a6e, #0369a1, #0ea5e9);
+      --sc-icon-size: 72px;
+      --sc-placeholder-size: 18px;
     }
 
     sc-chat {
-      --cb-bg: rgba(15, 23, 42, 0.9);
-      --cb-radius: 12px;
+      --cb-bg: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 64, 175, 0.85));
+      --cb-radius: 16px;
       --cb-padding: 16px;
       --cb-gap: 10px;
-      --cb-border: 1px solid rgba(255,255,255,0.08);
+      --cb-border: 2px solid rgba(96, 165, 250, 0.3);
       
-      --cb-msg-bg: rgba(255,255,255,0.06);
-      --cb-msg-radius: 8px;
-      --cb-msg-padding: 10px 14px;
+      --cb-msg-bg: rgba(255,255,255,0.08);
+      --cb-msg-radius: 12px;
+      --cb-msg-padding: 12px 14px;
       --cb-msg-anim-duration: 0.4s;
       
-      --cb-avatar-size: 36px;
+      --cb-avatar-size: 38px;
       --cb-avatar-radius: 50%;
-      --cb-avatar-bg: linear-gradient(135deg, #4a6cf7, #667eea);
+      --cb-avatar-bg: linear-gradient(135deg, #22c55e, #4ade80);
       
       --cb-username-size: 13px;
       --cb-username-weight: 700;
-      --cb-username-color: #93c5fd;
+      --cb-username-color: #60a5fa;
       
-      --cb-text-size: 14px;
-      --cb-text-color: #e2e8f0;
+      --cb-text-size: 15px;
+      --cb-text-color: #f0f9ff;
       --cb-line-height: 1.5;
       
-      --cb-system-bg: rgba(255, 215, 0, 0.1);
-      --cb-system-border: 1px solid rgba(255, 215, 0, 0.25);
-      --cb-system-color: #ffd700;
-      --cb-system-size: 12px;
+      --cb-system-bg: rgba(251, 191, 36, 0.2);
+      --cb-system-border: 2px solid rgba(251, 191, 36, 0.5);
+      --cb-system-color: #fbbf24;
+      --cb-system-size: 13px;
       
-      --cb-highlight-bg: rgba(74, 108, 247, 0.15);
-      --cb-highlight-border: 1px solid rgba(74, 108, 247, 0.3);
+      --cb-highlight-bg: rgba(14, 165, 233, 0.25);
+      --cb-highlight-border: 2px solid rgba(14, 165, 233, 0.5);
       
       --cb-scrollbar-width: 6px;
       --cb-scrollbar-track: transparent;
-      --cb-scrollbar-thumb: rgba(255,255,255,0.15);
+      --cb-scrollbar-thumb: rgba(96, 165, 250, 0.4);
     }
 
     sc-marquee {
-      --mq-bg: rgba(30, 41, 59, 0.95);
-      --mq-radius: 12px;
-      --mq-border: 1px solid rgba(255,255,255,0.08);
+      --mq-bg: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 64, 175, 0.9));
+      --mq-radius: 16px;
+      --mq-border: 2px solid rgba(96, 165, 250, 0.3);
       
-      --mq-title-bg: linear-gradient(135deg, #f59e0b, #d97706);
-      --mq-title-color: #fff;
+      --mq-title-bg: linear-gradient(135deg, #f59e0b, #f97316, #fb923c);
+      --mq-title-color: #ffffff;
       --mq-title-size: 14px;
       --mq-title-weight: 700;
-      --mq-title-padding: 0 24px;
+      --mq-title-padding: 0 28px;
       
       --mq-text-size: 15px;
-      --mq-text-color: #e2e8f0;
+      --mq-text-color: #f0f9ff;
       --mq-text-weight: 500;
-      --mq-item-padding: 0 50px;
+      --mq-item-padding: 0 60px;
       
-      --mq-icon-size: 22px;
+      --mq-icon-size: 24px;
       --mq-icon-gap: 10px;
       
       --mq-fade-width: 80px;
     }
 
     sc-title {
-      --t-bg: linear-gradient(135deg, #4a6cf7, #667eea);
-      --t-radius: 12px;
-      --t-padding: 16px 28px;
-      --t-border: 1px solid rgba(255,255,255,0.1);
+      --t-bg: linear-gradient(135deg, #0ea5e9, #2563eb, #4f46e5);
+      --t-radius: 16px;
+      --t-padding: 16px 32px;
+      --t-border: 2px solid rgba(125, 211, 252, 0.4);
       
-      --t-size: 22px;
+      --t-size: 24px;
       --t-weight: 800;
-      --t-color: #fff;
-      --t-shadow: 0 2px 8px rgba(74, 108, 247, 0.4);
+      --t-color: #ffffff;
+      --t-shadow: 0 2px 12px rgba(14, 165, 233, 0.5);
       --t-spacing: 2px;
       
       --t-sub-size: 13px;
-      --t-sub-color: rgba(255,255,255,0.8);
+      --t-sub-color: rgba(255,255,255,0.85);
       
-      --t-icon-size: 32px;
-      --t-icon-animation: pulse 2s infinite;
+      --t-icon-size: 36px;
+      --t-icon-animation: bounce 1.5s infinite;
       
-      --t-badge-bg: rgba(255,255,255,0.2);
+      --t-badge-bg: linear-gradient(135deg, #ef4444, #dc2626);
       --t-badge-color: #fff;
-      --t-badge-size: 11px;
-      --t-badge-padding: 4px 10px;
-      --t-badge-radius: 4px;
+      --t-badge-size: 12px;
+      --t-badge-padding: 5px 12px;
+      --t-badge-radius: 6px;
     }
 
-    .corner-label {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      padding: 6px 14px;
-      background: rgba(0,0,0,0.6);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: 6px;
-      backdrop-filter: blur(4px);
-      z-index: 100;
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .recording-indicator {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-right: 8px;
-    }
-
-    .recording-dot {
-      width: 8px;
-      height: 8px;
-      background: #ef4444;
-      border-radius: 50%;
-      animation: pulse 1.5s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.9); }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
     }
   </style>
 </head>
@@ -225,12 +200,6 @@
 
     <div class="left-panel">
       <div class="camera-area">
-        <div class="corner-label">
-          <span class="recording-indicator">
-            <span class="recording-dot"></span>
-            摄像头
-          </span>
-        </div>
         <sc-capture 
           id="camera-capture" 
           source="camera" 
@@ -250,39 +219,31 @@
       </div>
     </div>
 
-    <div class="right-top-panel">
-      <div class="title-area">
-        <sc-title 
-          text="游戏直播间" 
-          sub="欢迎来到我的直播间！"
-          icon="🎮"
-          badge="LIVE"
-          align="center"
-        ></sc-title>
-      </div>
+    <div class="title-area">
+      <sc-title 
+        text="游戏直播间" 
+        sub="欢迎来到我的直播间！"
+        icon="🎮"
+        badge="LIVE"
+        align="center"
+      ></sc-title>
+    </div>
 
-      <div class="marquee-area">
-        <sc-marquee 
-          id="main-marquee"
-          title="📢 公告"
-          speed="normal"
-          items='[
-            {"icon": "🎉", "text": "欢迎新粉丝加入粉丝团！"},
-            {"icon": "🎁", "text": "关注主播不迷路，主播带你上高速！"},
-            {"icon": "💝", "text": "感谢大家的支持，记得点亮灯牌哦！"},
-            {"icon": "📺", "text": "每晚8点准时开播，不见不散！"}
-          ]'
-        ></sc-marquee>
-      </div>
+    <div class="marquee-area">
+      <sc-marquee 
+        id="main-marquee"
+        title="📢 公告"
+        speed="normal"
+        items='[
+          {"icon": "🎉", "text": "欢迎新粉丝加入粉丝团！"},
+          {"icon": "🎁", "text": "关注主播不迷路，主播带你上高速！"},
+          {"icon": "💝", "text": "感谢大家的支持，记得点亮灯牌哦！"},
+          {"icon": "📺", "text": "每晚8点准时开播，不见不散！"}
+        ]'
+      ></sc-marquee>
     </div>
 
     <div class="main-screen-area">
-      <div class="corner-label">
-        <span class="recording-indicator">
-          <span class="recording-dot"></span>
-          主画面
-        </span>
-      </div>
       <sc-capture 
         id="main-capture" 
         source="screen" 
@@ -294,7 +255,7 @@
   </div>
 
   <script type="module">
-    import StreamCanvas from './框架/index.js';
+    import StreamCanvas from './framework/index.js';
 
     document.addEventListener('DOMContentLoaded', () => {
       
