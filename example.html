@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StreamCanvas - 直播间UI</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0a0a0f;
+    }
+
+    .live-container {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      grid-template-rows: 70px 50px 1fr;
+      gap: 14px;
+      padding: 16px;
+      background: #E0F4FF;
+    }
+
+    .left-panel {
+      grid-column: 1;
+      grid-row: 1 / 4;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .camera-area {
+      height: 260px;
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .chat-area {
+      flex: 1;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .title-area {
+      grid-column: 2;
+      grid-row: 1;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .marquee-area {
+      grid-column: 2;
+      grid-row: 2;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    .main-screen-area {
+      grid-column: 2;
+      grid-row: 3;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    sc-capture {
+      --sc-bg: #B8E4FF;
+      --sc-radius: 16px;
+      --sc-fit: cover;
+      --sc-placeholder-color: #5BA3D0;
+      --sc-border: 3px solid #98D8FF;
+      --sc-btn-bg: #5BA3D0;
+      --sc-btn-hover-bg: #4A90C0;
+      --sc-btn-color: #FFFFFF;
+    }
+
+    .camera-area sc-capture {
+      --sc-bg: #FFE4EC;
+      --sc-icon-size: 44px;
+      --sc-btn-bg: #FF9EBB;
+      --sc-btn-hover-bg: #FF8AAD;
+      --sc-border: 3px solid #FFB6C1;
+      --sc-placeholder-color: #E887A5;
+    }
+
+    .main-screen-area sc-capture {
+      --sc-bg: #D4F0FF;
+      --sc-icon-size: 72px;
+      --sc-placeholder-size: 18px;
+      --sc-border: 3px solid #98D8FF;
+    }
+
+    sc-chat {
+      --cb-bg: #FFF9E6;
+      --cb-radius: 16px;
+      --cb-padding: 16px;
+      --cb-gap: 10px;
+      --cb-border: 3px solid #FFE5B4;
+      
+      --cb-msg-bg: #FFF0D4;
+      --cb-msg-radius: 12px;
+      --cb-msg-padding: 12px 14px;
+      --cb-msg-anim-duration: 0.4s;
+      
+      --cb-avatar-size: 38px;
+      --cb-avatar-radius: 50%;
+      --cb-avatar-bg: #B8E8C4;
+      
+      --cb-username-size: 13px;
+      --cb-username-weight: 700;
+      --cb-username-color: #6B9BD4;
+      
+      --cb-text-size: 15px;
+      --cb-text-color: #5A6C7D;
+      --cb-line-height: 1.5;
+      
+      --cb-system-bg: #FFF3E0;
+      --cb-system-border: 2px solid #FFB347;
+      --cb-system-color: #E68A00;
+      --cb-system-size: 13px;
+      
+      --cb-highlight-bg: #E8F4FF;
+      --cb-highlight-border: 2px solid #87CEEB;
+      
+      --cb-scrollbar-width: 6px;
+      --cb-scrollbar-track: transparent;
+      --cb-scrollbar-thumb: #FFDAB9;
+    }
+
+    sc-marquee {
+      --mq-bg: #F0FFF0;
+      --mq-radius: 16px;
+      --mq-border: 3px solid #98FB98;
+      
+      --mq-title-bg: #FFB347;
+      --mq-title-color: #FFFFFF;
+      --mq-title-size: 14px;
+      --mq-title-weight: 700;
+      --mq-title-padding: 0 28px;
+      
+      --mq-text-size: 15px;
+      --mq-text-color: #5A8C5A;
+      --mq-text-weight: 500;
+      --mq-item-padding: 0 60px;
+      
+      --mq-icon-size: 24px;
+      --mq-icon-gap: 10px;
+      
+      --mq-fade-width: 80px;
+    }
+
+    sc-title {
+      --t-bg: #87CEEB;
+      --t-radius: 16px;
+      --t-padding: 16px 32px;
+      --t-border: 3px solid #A8E0FF;
+      
+      --t-size: 24px;
+      --t-weight: 800;
+      --t-color: #FFFFFF;
+      --t-shadow: 0 2px 8px rgba(70, 130, 180, 0.3);
+      --t-spacing: 2px;
+      
+      --t-sub-size: 13px;
+      --t-sub-color: #E6F4FF;
+      
+      --t-icon-size: 36px;
+      --t-icon-animation: bounce 1.5s infinite;
+      
+      --t-badge-bg: #FF6B9D;
+      --t-badge-color: #FFFFFF;
+      --t-badge-size: 12px;
+      --t-badge-padding: 5px 12px;
+      --t-badge-radius: 6px;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="live-container">
+
+    <div class="left-panel">
+      <div class="camera-area">
+        <sc-capture 
+          id="camera-capture" 
+          source="camera" 
+          audio="false" 
+          controls="true"
+          placeholder="点击下方按钮开启摄像头"
+        ></sc-capture>
+      </div>
+
+      <div class="chat-area">
+        <sc-chat 
+          id="main-chat" 
+          max-messages="100" 
+          auto-scroll="true"
+          avatar="true"
+        ></sc-chat>
+      </div>
+    </div>
+
+    <div class="title-area">
+      <sc-title 
+        text="游戏直播间" 
+        sub="欢迎来到我的直播间！"
+        icon="🎮"
+        badge="LIVE"
+        align="center"
+      ></sc-title>
+    </div>
+
+    <div class="marquee-area">
+      <sc-marquee 
+        id="main-marquee"
+        title="📢 公告"
+        speed="normal"
+        items='[
+          {"icon": "🎉", "text": "欢迎新粉丝加入粉丝团！"},
+          {"icon": "🎁", "text": "关注主播不迷路，主播带你上高速！"},
+          {"icon": "💝", "text": "感谢大家的支持，记得点亮灯牌哦！"},
+          {"icon": "📺", "text": "每晚8点准时开播，不见不散！"}
+        ]'
+      ></sc-marquee>
+    </div>
+
+    <div class="main-screen-area">
+      <sc-capture 
+        id="main-capture" 
+        source="screen" 
+        audio="true" 
+        controls="true"
+        placeholder="点击下方按钮选择要采集的屏幕或窗口"
+      ></sc-capture>
+    </div>
+  </div>
+
+  <script type="module">
+    import StreamCanvas from './framework/index.js';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      
+      const chat = document.getElementById('main-chat');
+      
+      chat.addSystem('欢迎来到直播间！请文明发言~');
+      
+      chat.add({
+        username: '小明同学',
+        text: '主播好！[heart]',
+        avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20anime%20boy%20blue%20hair%20avatar&image_size=square'
+      });
+      
+      chat.add({
+        username: '游戏达人',
+        text: '这波操作666！[fire]',
+        avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cool%20anime%20guy%20dark%20theme%20avatar&image_size=square',
+        highlighted: true
+      });
+      
+      chat.add({
+        username: '吃瓜群众',
+        text: '第一次来，请问这个游戏叫什么？',
+        avatar: 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=cute%20anime%20girl%20pink%20hair%20avatar&image_size=square'
+      });
+
+      console.log('StreamCanvas 已加载');
+      console.log('可用组件: sc-capture, sc-chat, sc-marquee, sc-title');
+      console.log('API: StreamCanvas.create("chat", {...})');
+    });
+
+    window.StreamCanvas = StreamCanvas;
+  </script>
+</body>
+</html>
