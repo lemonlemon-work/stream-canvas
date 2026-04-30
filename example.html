@@ -205,10 +205,11 @@
       <div class="camera-area">
         <sc-capture 
           id="camera-capture" 
-          source="camera" 
+          display-surface="window" 
           audio="false" 
           controls="true"
-          placeholder="点击下方按钮开启摄像头"
+          hide-cursor
+          placeholder="选择虚拟摄像头窗口"
         ></sc-capture>
       </div>
 
@@ -249,10 +250,11 @@
     <div class="main-screen-area">
       <sc-capture 
         id="main-capture" 
-        source="screen" 
+        display-surface="monitor" 
         audio="true" 
         controls="true"
-        placeholder="点击下方按钮选择要采集的屏幕或窗口"
+        hide-cursor
+        placeholder="选择游戏画面窗口"
       ></sc-capture>
     </div>
   </div>

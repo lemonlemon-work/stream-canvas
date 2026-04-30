@@ -35,6 +35,8 @@ template.innerHTML = `
     justify-content: center;
     color: var(--sc-placeholder-color, rgba(255,255,255,0.5));
     font-size: var(--sc-placeholder-size, 14px);
+    text-align: center;
+    padding: 20px;
   }
 
   .placeholder-icon {
@@ -43,23 +45,32 @@ template.innerHTML = `
     opacity: 0.6;
   }
 
+  .placeholder-hint {
+    font-size: var(--sc-hint-size, 12px);
+    opacity: 0.7;
+    margin-top: 8px;
+  }
+
   .control-btn {
     position: absolute;
     bottom: var(--sc-btn-offset, 12px);
     right: var(--sc-btn-offset, 12px);
-    padding: 8px 16px;
+    padding: 10px 20px;
     background: var(--sc-btn-bg, rgba(0,0,0,0.6));
     color: var(--sc-btn-color, #fff);
     border: none;
     border-radius: var(--sc-btn-radius, 6px);
     cursor: pointer;
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 600;
     display: none;
     backdrop-filter: blur(4px);
+    transition: all 0.2s ease;
   }
 
   .control-btn:hover {
     background: var(--sc-btn-hover-bg, rgba(0,0,0,0.8));
+    transform: scale(1.05);
   }
 
   :host([controls="true"]) .control-btn {
@@ -81,16 +92,25 @@ template.innerHTML = `
 
 <video playsinline autoplay muted></video>
 <div class="placeholder">
-  <span class="placeholder-icon">📷</span>
-  <span class="placeholder-text">等待采集...</span>
+  <span class="placeholder-icon">🪟</span>
+  <span class="placeholder-text">等待窗口采集</span>
+  <span class="placeholder-hint">点击下方按钮选择要采集的窗口</span>
 </div>
-<button class="control-btn">开始采集</button>
+<button class="control-btn">选择窗口</button>
 <div class="border-overlay"></div>
 `;
 
 export class ScreenCapture extends HTMLElement {
   static get observedAttributes() {
-    return ['source', 'audio', 'controls', 'fit'];
+    return [
+      'audio', 
+      'controls', 
+      'fit', 
+      'display-surface', 
+      'hide-cursor', 
+      'placeholder',
+      'auto-start'
+    ];
   }
 
   #stream = null;
@@ -98,6 +118,7 @@ export class ScreenCapture extends HTMLElement {
   #placeholder = null;
   #controlBtn = null;
   #isCapturing = false;
+  #autoStartChecked = false;
 
   constructor() {
     super();
@@ -122,6 +143,15 @@ export class ScreenCapture extends HTMLElement {
 
   connectedCallback() {
     this.#updateUI();
+    
+    if (this.hasAttribute('auto-start') && !this.#autoStartChecked) {
+      this.#autoStartChecked = true;
+      setTimeout(() => {
+        if (!this.#isCapturing) {
+          console.log('auto-start: 等待用户点击按钮开始采集');
+        }
+      }, 100);
+    }
   }
 
   disconnectedCallback() {
@@ -138,12 +168,21 @@ export class ScreenCapture extends HTMLElement {
     const fit = this.getAttribute('fit') || 'cover';
     this.#videoEl.style.objectFit = fit;
 
-    this.#controlBtn.textContent = this.#isCapturing ? '停止采集' : '开始采集';
+    this.#controlBtn.textContent = this.#isCapturing ? '停止采集' : '选择窗口';
     this.#placeholder.style.display = this.#isCapturing ? 'none' : 'flex';
 
     const placeholderText = this.getAttribute('placeholder');
     if (placeholderText) {
-      this.#placeholder.querySelector('.placeholder-text').textContent = placeholderText;
+      const textEl = this.#placeholder.querySelector('.placeholder-text');
+      if (textEl) {
+        textEl.textContent = placeholderText;
+      }
+    }
+
+    const displaySurface = this.getAttribute('display-surface') || 'window';
+    const icon = this.#placeholder.querySelector('.placeholder-icon');
+    if (icon) {
+      icon.textContent = displaySurface === 'monitor' ? '🖥️' : '🪟';
     }
   }
 
@@ -151,36 +190,21 @@ export class ScreenCapture extends HTMLElement {
     if (this.#isCapturing) return;
 
     try {
-      const source = this.getAttribute('source') || 'screen';
       const hasAudio = this.getAttribute('audio') !== 'false';
+      const displaySurface = this.getAttribute('display-surface') || 'window';
+      const hideCursor = this.hasAttribute('hide-cursor');
 
-      let constraints;
-      
-      if (source === 'camera') {
-        constraints = {
-          video: {
-            facingMode: 'user',
-            width: { ideal: 1280 },
-            height: { ideal: 720 }
-          },
-          audio: hasAudio ? {
-            echoCancellation: true,
-            noiseSuppression: true
-          } : false
-        };
-        this.#stream = await navigator.mediaDevices.getUserMedia(constraints);
-      } else {
-        constraints = {
-          video: {
-            cursor: 'always',
-            displaySurface: source === 'window' ? 'window' : 'monitor'
-          },
-          audio: hasAudio ? {
-            echoCancellation: true
-          } : false
-        };
-        this.#stream = await navigator.mediaDevices.getDisplayMedia(constraints);
-      }
+      const constraints = {
+        video: {
+          cursor: hideCursor ? 'never' : 'always',
+          displaySurface: displaySurface
+        },
+        audio: hasAudio ? {
+          echoCancellation: true
+        } : false
+      };
+
+      this.#stream = await navigator.mediaDevices.getDisplayMedia(constraints);
 
       this.#videoEl.srcObject = this.#stream;
       this.#videoEl.classList.add('active');
@@ -195,11 +219,14 @@ export class ScreenCapture extends HTMLElement {
       this.dispatchEvent(new CustomEvent('start', {
         bubbles: true,
         composed: true,
-        detail: { stream: this.#stream }
+        detail: { 
+          stream: this.#stream,
+          displaySurface: displaySurface
+        }
       }));
 
     } catch (error) {
-      console.error('Screen capture failed:', error);
+      console.error('Window capture failed:', error);
       this.dispatchEvent(new CustomEvent('error', {
         bubbles: true,
         composed: true,
