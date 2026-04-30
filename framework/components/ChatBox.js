@@ -10,6 +10,7 @@ template.innerHTML = `
     border-radius: var(--cb-radius, 0);
     overflow: hidden;
     font-family: var(--cb-font, -apple-system, sans-serif);
+    position: relative;
   }
 
   .header {
@@ -140,10 +141,6 @@ template.innerHTML = `
     border-radius: var(--cb-radius, 0);
     pointer-events: none;
     z-index: 10;
-  }
-
-  :host {
-    position: relative;
   }
 </style>
 

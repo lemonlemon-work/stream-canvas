@@ -183,6 +183,7 @@ export class ScreenCapture extends HTMLElement {
       }
 
       this.#videoEl.srcObject = this.#stream;
+      this.#videoEl.classList.add('active');
       this.#isCapturing = true;
 
       this.#stream.getVideoTracks()[0].addEventListener('ended', () => {

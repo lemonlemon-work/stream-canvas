@@ -69,7 +69,7 @@ template.innerHTML = `
     display: inline-flex;
     align-items: center;
     padding: var(--t-badge-padding, 4px 10px);
-    background: var(--t-badge-bg, rgba(255, 255, 255, 0.2));
+    background: var(--t-badge-bg, rgba(255,255,255,0.2));
     border-radius: var(--t-badge-radius, 4px);
     font-size: var(--t-badge-size, 11px);
     color: var(--t-badge-color, #fff);
