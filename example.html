@@ -31,7 +31,7 @@
       grid-template-rows: 70px 50px 1fr;
       gap: 14px;
       padding: 16px;
-      background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 50%, #0ea5e9 100%);
+      background: #E0F4FF;
     }
 
     .left-panel {
@@ -47,14 +47,14 @@
       border-radius: 16px;
       overflow: hidden;
       position: relative;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
     }
 
     .chat-area {
       flex: 1;
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
     }
 
     .title-area {
@@ -62,7 +62,7 @@
       grid-row: 1;
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
     }
 
     .marquee-area {
@@ -70,7 +70,7 @@
       grid-row: 2;
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
     }
 
     .main-screen-area {
@@ -78,83 +78,86 @@
       grid-row: 3;
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
     }
 
     sc-capture {
-      --sc-bg: linear-gradient(135deg, #0c4a6e, #0369a1, #0ea5e9);
+      --sc-bg: #B8E4FF;
       --sc-radius: 16px;
       --sc-fit: cover;
-      --sc-placeholder-color: rgba(255,255,255,0.8);
-      --sc-border: 2px solid rgba(255,255,255,0.15);
-      --sc-btn-bg: linear-gradient(135deg, #0ea5e9, #0284c7);
-      --sc-btn-hover-bg: linear-gradient(135deg, #38bdf8, #0ea5e9);
-      --sc-btn-color: #ffffff;
+      --sc-placeholder-color: #5BA3D0;
+      --sc-border: 3px solid #98D8FF;
+      --sc-btn-bg: #5BA3D0;
+      --sc-btn-hover-bg: #4A90C0;
+      --sc-btn-color: #FFFFFF;
     }
 
     .camera-area sc-capture {
-      --sc-bg: linear-gradient(135deg, #db2777, #ec4899, #f472b6);
+      --sc-bg: #FFE4EC;
       --sc-icon-size: 44px;
-      --sc-btn-bg: linear-gradient(135deg, #ec4899, #db2777);
-      --sc-btn-hover-bg: linear-gradient(135deg, #f472b6, #ec4899);
+      --sc-btn-bg: #FF9EBB;
+      --sc-btn-hover-bg: #FF8AAD;
+      --sc-border: 3px solid #FFB6C1;
+      --sc-placeholder-color: #E887A5;
     }
 
     .main-screen-area sc-capture {
-      --sc-bg: linear-gradient(135deg, #0c4a6e, #0369a1, #0ea5e9);
+      --sc-bg: #D4F0FF;
       --sc-icon-size: 72px;
       --sc-placeholder-size: 18px;
+      --sc-border: 3px solid #98D8FF;
     }
 
     sc-chat {
-      --cb-bg: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 64, 175, 0.85));
+      --cb-bg: #FFF9E6;
       --cb-radius: 16px;
       --cb-padding: 16px;
       --cb-gap: 10px;
-      --cb-border: 2px solid rgba(96, 165, 250, 0.3);
+      --cb-border: 3px solid #FFE5B4;
       
-      --cb-msg-bg: rgba(255,255,255,0.08);
+      --cb-msg-bg: #FFF0D4;
       --cb-msg-radius: 12px;
       --cb-msg-padding: 12px 14px;
       --cb-msg-anim-duration: 0.4s;
       
       --cb-avatar-size: 38px;
       --cb-avatar-radius: 50%;
-      --cb-avatar-bg: linear-gradient(135deg, #22c55e, #4ade80);
+      --cb-avatar-bg: #B8E8C4;
       
       --cb-username-size: 13px;
       --cb-username-weight: 700;
-      --cb-username-color: #60a5fa;
+      --cb-username-color: #6B9BD4;
       
       --cb-text-size: 15px;
-      --cb-text-color: #f0f9ff;
+      --cb-text-color: #5A6C7D;
       --cb-line-height: 1.5;
       
-      --cb-system-bg: rgba(251, 191, 36, 0.2);
-      --cb-system-border: 2px solid rgba(251, 191, 36, 0.5);
-      --cb-system-color: #fbbf24;
+      --cb-system-bg: #FFF3E0;
+      --cb-system-border: 2px solid #FFB347;
+      --cb-system-color: #E68A00;
       --cb-system-size: 13px;
       
-      --cb-highlight-bg: rgba(14, 165, 233, 0.25);
-      --cb-highlight-border: 2px solid rgba(14, 165, 233, 0.5);
+      --cb-highlight-bg: #E8F4FF;
+      --cb-highlight-border: 2px solid #87CEEB;
       
       --cb-scrollbar-width: 6px;
       --cb-scrollbar-track: transparent;
-      --cb-scrollbar-thumb: rgba(96, 165, 250, 0.4);
+      --cb-scrollbar-thumb: #FFDAB9;
     }
 
     sc-marquee {
-      --mq-bg: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 64, 175, 0.9));
+      --mq-bg: #F0FFF0;
       --mq-radius: 16px;
-      --mq-border: 2px solid rgba(96, 165, 250, 0.3);
+      --mq-border: 3px solid #98FB98;
       
-      --mq-title-bg: linear-gradient(135deg, #f59e0b, #f97316, #fb923c);
-      --mq-title-color: #ffffff;
+      --mq-title-bg: #FFB347;
+      --mq-title-color: #FFFFFF;
       --mq-title-size: 14px;
       --mq-title-weight: 700;
       --mq-title-padding: 0 28px;
       
       --mq-text-size: 15px;
-      --mq-text-color: #f0f9ff;
+      --mq-text-color: #5A8C5A;
       --mq-text-weight: 500;
       --mq-item-padding: 0 60px;
       
@@ -165,25 +168,25 @@
     }
 
     sc-title {
-      --t-bg: linear-gradient(135deg, #0ea5e9, #2563eb, #4f46e5);
+      --t-bg: #87CEEB;
       --t-radius: 16px;
       --t-padding: 16px 32px;
-      --t-border: 2px solid rgba(125, 211, 252, 0.4);
+      --t-border: 3px solid #A8E0FF;
       
       --t-size: 24px;
       --t-weight: 800;
-      --t-color: #ffffff;
-      --t-shadow: 0 2px 12px rgba(14, 165, 233, 0.5);
+      --t-color: #FFFFFF;
+      --t-shadow: 0 2px 8px rgba(70, 130, 180, 0.3);
       --t-spacing: 2px;
       
       --t-sub-size: 13px;
-      --t-sub-color: rgba(255,255,255,0.85);
+      --t-sub-color: #E6F4FF;
       
       --t-icon-size: 36px;
       --t-icon-animation: bounce 1.5s infinite;
       
-      --t-badge-bg: linear-gradient(135deg, #ef4444, #dc2626);
-      --t-badge-color: #fff;
+      --t-badge-bg: #FF6B9D;
+      --t-badge-color: #FFFFFF;
       --t-badge-size: 12px;
       --t-badge-padding: 5px 12px;
       --t-badge-radius: 6px;
